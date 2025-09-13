@@ -3,7 +3,11 @@ let operator = '';
 let previousInput = '';
 
 function appendNumber(number) {
-  currentInput += number;
+  if (currentInput === '0') {
+    currentInput = number.toString();
+  } else {
+    currentInput += number.toString();
+  }
   updateDisplay();
 }
 
@@ -57,5 +61,5 @@ function calculate() {
 }
 
 function updateDisplay() {
-  document.getElementById('display').textContent = currentInput;
+  document.getElementById('display').textContent = currentInput || '0';
 }
